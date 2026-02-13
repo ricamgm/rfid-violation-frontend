@@ -2,17 +2,22 @@
   <div style="padding: 24px">
     <n-card title="Student Violation Records">
       <n-space vertical :size="20" style="width: 100%">
-        <n-input
-          v-model:value="searchQuery"
-          placeholder="Search students..."
-          clearable
-          @update:value="handleSearch"
-          style="max-width: 400px"
+        <div
+          style="display: flex; gap: 10px; margin-bottom: 10px; flex-wrap: wrap"
         >
-          <template #prefix>
-            <n-icon :component="SearchOutline" />
-          </template>
-        </n-input>
+          <n-input
+            v-model:value="searchQuery"
+            placeholder="Search students..."
+            clearable
+            @update:value="handleSearch"
+            style="max-width: 400px"
+          >
+            <template #prefix>
+              <n-icon :component="SearchOutline" />
+            </template>
+          </n-input>
+          <GenerateReports @report-generated="loadStudents" />
+        </div>
 
         <n-data-table
           :columns="columns"
@@ -125,6 +130,7 @@ import {
 } from "naive-ui";
 import { SearchOutline, EyeOutline } from "@vicons/ionicons5";
 import axios from "axios";
+import GenerateReports from "./GenerateReports.vue";
 
 const message = useMessage();
 const loading = ref(false);
@@ -212,6 +218,7 @@ const columns = [
   },
 ];
 
+// Expose loadStudents for parent component
 const loadStudents = async () => {
   try {
     loading.value = true;
