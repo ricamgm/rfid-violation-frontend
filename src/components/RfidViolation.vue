@@ -1,6 +1,9 @@
 <template>
   <div class="page">
-    <n-card title="RFID Student Violation System" style="max-width: 400px">
+    <n-card
+      title="RFID Student Violation System"
+      style="max-width: 400px; align-items: center"
+    >
       <div
         style="position: fixed; top: -1000px; left: -1000px; overflow: hidden"
       >
@@ -17,13 +20,12 @@
       </div>
       <div
         style="
-          margin-top: 20px;
+          margin-top: 10px;
           padding: 10px;
           background: #f0f0f0;
           border-radius: 4px;
         "
       >
-        <div>Debug Info:</div>
         <div>RFID Value: {{ rfidUid || "Empty" }}</div>
         <div>
           Last Processed: {{ new Date(lastProcessed).toLocaleTimeString() }}
@@ -211,7 +213,7 @@ const handleRfidInput = () => {
 
 <style scoped>
 .page {
-  min-height: 100vh;
+  min-height: 50vh;
   display: flex;
   justify-content: center;
   align-items: center;
