@@ -11,7 +11,9 @@
             justify-content: space-between;
           "
         >
-          <h1 style="margin: 0; font-size: 1.5rem">RFID Violation System</h1>
+          <h1 style="margin: 0; font-size: 1.5rem; text-align: center">
+            RFID Violation System
+          </h1>
           <n-menu
             v-model:value="currentPage"
             mode="horizontal"

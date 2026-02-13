@@ -94,6 +94,7 @@ const violationOptions = [
   { label: "Absent", value: "absent" },
   { label: "Improper Uniform", value: "uniform" },
   { label: "Cutting Class", value: "cutting" },
+  { label: "Behavioral Issue", value: "behavior" },
   { label: "Other", value: "other" },
 ];
 
@@ -102,8 +103,6 @@ const selectedViolations = ref([]);
 const processRfid = async () => {
   if (isProcessing.value) return;
   isProcessing.value = true;
-  console.log("Processing RFID: ", rfidUid.value);
-
   try {
     const res = await axios.post("http://localhost:3000/api/rfid/tap", {
       rfid_uid: rfidUid.value.trim(),
